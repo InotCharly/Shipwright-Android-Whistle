@@ -31,6 +31,21 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Fetch submodules
+        run: |
+          if [ ! -f libultraship/CMakeLists.txt ]; then
+            rm -rf libultraship
+            git clone --recursive -b mm https://github.com/Waterdish/libultraship.git libultraship
+          fi
+          if [ ! -f OTRExporter/CMakeLists.txt ]; then
+            rm -rf OTRExporter
+            git clone --recursive -b android_main https://github.com/Waterdish/OTRExporter.git OTRExporter
+          fi
+          if [ ! -f ZAPDTR/ZAPD/CMakeLists.txt ]; then
+            rm -rf ZAPDTR
+            git clone --recursive -b mm https://github.com/Waterdish/ZAPDTR.git ZAPDTR
+          fi
+
       - name: Setup and build the project
         run: |
           cd docker
