@@ -39,8 +39,7 @@ jobs:
           fi
           if [ ! -f OTRExporter/CMakeLists.txt ]; then
             rm -rf OTRExporter
-            git clone --recursive -b android_main https://github.com/Waterdish/OTRExporter.git OTRExporter
-            git -C OTRExporter checkout $(git -C OTRExporter rev-list -n 1 --before="2025-07-12" HEAD)
+            git clone --recursive https://github.com/HarbourMasters/OTRExporter.git OTRExporter
           fi
           if [ ! -f ZAPDTR/ZAPD/CMakeLists.txt ]; then
             rm -rf ZAPDTR
